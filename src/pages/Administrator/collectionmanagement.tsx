@@ -1,0 +1,173 @@
+import { useEffect, useState, useRef } from "react";
+import { FaDownload, FaSearch, FaUser, FaUsers } from "react-icons/fa";
+import { Button } from "@/components/ui/button";
+import Header from "@/components/header";
+import { MdGridView, MdOutlineAnalytics, MdOutlineSettings, MdMenu, MdCheck, MdDoDisturbAlt, MdAnalytics, MdViewAgenda, MdOutlineAddLocation } from "react-icons/md";
+import { DownloadTableExcel } from "react-export-table-to-excel";
+import apiClient from "@/components/utils/apiclient";
+import { toDate } from "date-fns";
+
+export default function AdminCollectionsManagement() {
+  const [statusFilter, setStatusFilter] = useState("All");
+  const [wasteFilter, setWasteFilter] = useState("All");
+  const [searchTerm, setSearchTerm] = useState("");
+  const [collections, setCollections] = useState([]);
+  const [currentPage, setCurrentPage] = useState(1);
+  const [totalPages, setTotalPages] = useState(1);
+  const tableRef = useRef(null);
+
+  // Fetch collections
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        const response = await apiClient.get(`/admin/reports?page=${currentPage}`);
+        const data = response?.data?.data || [];
+        // console.log(data[0])
+        setCollections(data);
+        setTotalPages(response?.data?.last_page || 1);
+      } catch (err) {
+        console.error("Error fetching collections:", err);
+        setCollections([]);
+        setTotalPages(1);
+      }
+    };
+    fetchData();
+  }, [currentPage]);
+function toDate(dateString?: string): string {
+  if (!dateString) return "N/A";
+  try {
+    return new Date(dateString).toLocaleDateString("en-GB", {
+      year: "numeric",
+      month: "short",
+      day: "numeric",
+    });
+  } catch {
+    return "N/A";
+  }
+}
+  // Filter collections safely
+  const filteredCollections = (collections || []).filter((col) => {
+    const statusMatch = statusFilter === "All" || col.status === statusFilter;
+    const wasteMatch = wasteFilter === "All" || col.waste_type === wasteFilter;
+    const searchMatch =
+      (col.address || "").toLowerCase().includes(searchTerm.toLowerCase()) ||
+      (col.id?.toString() || "").includes(searchTerm);
+    return statusMatch && wasteMatch && searchMatch;
+  });
+  const navItems = [
+      { icon: MdGridView, label: "Dashboard", href: "/admindashboard" },
+      { icon: MdOutlineAnalytics, label: "Analytics", href: "/adminanalytics" },
+      { icon: MdOutlineAddLocation, label: "City Map", href: "/adminmap"},
+      { icon: FaUsers, label: "User Management", href: "/adminmanagement" },
+      { icon: MdViewAgenda, label: "Collections Management", href: "",  focus: true },
+      { icon: MdOutlineSettings, label: "System Settings", href: "#" },
+    ];
+
+  return (
+    <div className="flex min-h-screen bg-gray-100 transition-all duration-200">
+      <Header isMobileMenuOpen={false} navItems={navItems} />
+
+      <main className="flex-1 p-6">
+        <header className="flex items-center justify-between mb-6">
+          <h1 className="text-xl font-bold">Collections Management</h1>
+        </header>
+
+        {/* Filters */}
+        <div className="flex flex-wrap gap-3 mb-6">
+          <div className="relative flex-1 max-w-xs">
+            <FaSearch className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
+            <input
+              type="text"
+              placeholder="Search by address or ID..."
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
+              className="w-full pl-10 pr-3 py-2 border rounded-full focus:outline-none focus:ring-2 focus:ring-green-500"
+            />
+          </div>
+
+          <select
+            value={statusFilter}
+            onChange={(e) => setStatusFilter(e.target.value)}
+            className="px-3 py-2 border rounded-full focus:outline-none focus:ring-2 focus:ring-green-500"
+          >
+            <option value="All">All Status</option>
+            <option value="assigned">Assigned</option>
+            <option value="collected">Collected</option>
+            <option value="unassigned">Unassigned</option>
+          </select>
+
+          <select
+            value={wasteFilter}
+            onChange={(e) => setWasteFilter(e.target.value)}
+            className="px-3 py-2 border rounded-full focus:outline-none focus:ring-2 focus:ring-green-500"
+          >
+            <option value="All">All Waste Types</option>
+            <option value="recyclable">Recyclable</option>
+            <option value="organic">Organic</option>
+            <option value="mixed">Mixed</option>
+          </select>
+        </div>
+
+        {/* Collections Table */}
+        <div className="bg-white shadow rounded divide-y" ref={tableRef}>
+          {filteredCollections.length > 0 ? (
+            filteredCollections.map((col) => (
+              <div key={col.id} className="flex gap-3 items-center justify-between px-4 py-3 hover:bg-gray-50 hover:scale-[1.01] transition-transform">
+                <div className="flex-1">
+                  <div className="font-semibold">#{col.id} - {col.address || "No address"}</div>
+                  <div className="text-xs text-gray-500">
+                    {col.waste_type}   -   {col.quantity_kg}kg   -  XAF {col.amount_due}
+                  </div>
+                </div>
+                <div className={`flex items-center gap-2 text-sm font-medium rounded-full p-1 px-3 text-white ${col.status === 'collected' ? 'bg-green-500' : 'bg-yellow-500'}`}>
+                  {col.status === 'collected' ? <MdCheck/> : <MdDoDisturbAlt/>}  {col.status || "Unknown"}
+                </div>
+                <div className="text-xs text-gray-500">
+                  Signaled On {toDate(col.updated_at) || "N/A"}
+                </div>
+              </div>
+            ))
+          ) : (
+            <div className="p-4 text-gray-500 text-sm text-center">
+              No collections found.
+            </div>
+          )}
+        </div>
+
+        {/* Pagination */}
+        <div className="flex justify-end items-center gap-2 mt-4">
+          <Button
+            variant="outline"
+            size="sm"
+            disabled={currentPage === 1}
+            onClick={() => setCurrentPage(prev => prev - 1)}
+          >
+            Previous
+          </Button>
+          <span className="text-sm font-medium">
+            Page {currentPage} of {totalPages}
+          </span>
+          <Button
+            variant="outline"
+            size="sm"
+            disabled={currentPage === totalPages}
+            onClick={() => setCurrentPage(prev => prev + 1)}
+          >
+            Next
+          </Button>
+        </div>
+
+        {/* Export */}
+        <DownloadTableExcel
+          filename="CollectionsData"
+          sheet="Collections"
+          currentTableRef={tableRef.current}
+        >
+          <button className="mt-4 px-4 py-2 bg-green-600 text-white rounded hover:bg-green-700">
+            Export to Excel
+          </button>
+        </DownloadTableExcel>
+      </main>
+    </div>
+  );
+}
