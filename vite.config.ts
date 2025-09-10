@@ -8,31 +8,13 @@ export default defineConfig(({ mode }) => ({
     host: "::",
     port: 8080,
     allowedHosts: true,
-    hmr: mode === "development" ? {
-      protocol: "ws",
-      host: "localhost",
-      port: 8080,
-    } : false,
   },
-  plugins: [react()],
+  plugins: [
+    react(),
+  ].filter(Boolean),
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "./src"),
-    },
-  },
-  build: {
-    outDir: "dist",
-    sourcemap: false,
-    minify: "esbuild",
-    target: "esnext",
-    assetsInlineLimit: 4096,
-    cssCodeSplit: true,
-    rollupOptions: {
-      output: {
-        manualChunks: {
-          vendor: ["react", "react-dom"],
-        },
-      },
     },
   },
 }));
