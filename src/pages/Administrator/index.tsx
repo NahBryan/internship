@@ -31,17 +31,17 @@ const navItems = [
       )}
       <Header isMobileMenuOpen={isMobileMenuOpen} navItems={navItems} />
       {/* Main Content */}
-      <main className="flex-1 p-6">
+      <main className="flex-1 lg:p-6 md:p-6">
         {/* Header */}
         {/* Mobile Header with Menu Button */}
-        <div className="md:hidden bg-white border-b border-gray-200 p-3 flex items-center justify-between">
+        <div className="md:hidden bg-white border-b border-gray-200 p-2 flex items-center justify-between rounded-b-2xl">
           <button
             onClick={() => setIsMobileMenuOpen(true)}
             className="p-2 rounded hover:bg-gray-100"
           >
             <MdMenu className="w-6 h-6" />
           </button>
-          <h1 className="text-lg font-bold">CITYCLEAN Dashboard</h1>
+          <h1 className="text-lg font-bold">CITYCLEAN A-Dashboard</h1>
           <div className="w-10"></div>
         </div>
       {/* Main Content */}
@@ -50,9 +50,9 @@ const navItems = [
         <div className="bg-white shadow-sm px-4 lg:px-8 py-4 lg:py-6">
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-4">
-              <div className="lg:ml-0 ml-12">
-                <h1 className="text-xl lg:text-2xl font-bold text-gray-900">
-                  Admin Dashboard
+              <div className="lg:ml-0 md:ml-6">
+                <h1 className="text-md lg:text-2xl font-bold text-gray-900">
+                  Administrative Dashboard
                 </h1>
                 <p className="text-gray-500 text-sm lg:text-base">
                   Monitor city-wide waste management operations and analytics

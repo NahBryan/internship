@@ -116,18 +116,15 @@ export default function CitizenCityMap() {
         <header className="flex justify-between items-center mb-6">
           <div>
             <h1 className="text-2xl font-bold">Citizen Portal</h1>
-            <p className="text-gray-500">Manage your waste collection and report issues</p>
+            <p className="text-gray-500">Manage your waste collections</p>
           </div>
-          <button className="flex items-center gap-1 px-4 py-2 rounded bg-green-600 text-white hover:bg-green-700">
-            + Report Issue
-          </button>
         </header>
 
         <hr className="border-t border-gray-300 my-4" />
 
         {/* Map */}
         <div className="h-screen w-full relative">
-          <MapContainer center={defaultCenter} zoom={12} style={{ height: "100%", width: "100%" }}>
+          <MapContainer center={defaultCenter} zoom={12} style={{ height: "100%", width: "100%", position: "relative", zIndex: 0 }}>
             <TileLayer
               url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
               attribution="&copy; OpenStreetMap contributors"

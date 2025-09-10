@@ -1,11 +1,20 @@
 import { useEffect, useState, useRef } from "react";
-import { FaDownload, FaSearch, FaUser, FaUsers } from "react-icons/fa";
+import { FaSearch, FaUsers } from "react-icons/fa";
 import { Button } from "@/components/ui/button";
 import Header from "@/components/header";
-import { MdGridView, MdOutlineAnalytics, MdOutlineSettings, MdMenu, MdCheck, MdDoDisturbAlt, MdAnalytics, MdViewAgenda, MdOutlineAddLocation } from "react-icons/md";
+import {
+  MdGridView,
+  MdOutlineAnalytics,
+  MdOutlineSettings,
+  MdMenu,
+  MdCheck,
+  MdDoDisturbAlt,
+  MdAnalytics,
+  MdViewAgenda,
+  MdOutlineAddLocation,
+} from "react-icons/md";
 import { DownloadTableExcel } from "react-export-table-to-excel";
 import apiClient from "@/components/utils/apiclient";
-import { toDate } from "date-fns";
 
 export default function AdminCollectionsManagement() {
   const [statusFilter, setStatusFilter] = useState("All");
@@ -15,12 +24,15 @@ export default function AdminCollectionsManagement() {
   const [currentPage, setCurrentPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
   const tableRef = useRef(null);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   // Fetch collections
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const response = await apiClient.get(`/admin/reports?page=${currentPage}`);
+        const response = await apiClient.get(
+          `/admin/reports?page=${currentPage}`
+        );
         const data = response?.data?.data || [];
         // console.log(data[0])
         setCollections(data);
@@ -33,18 +45,18 @@ export default function AdminCollectionsManagement() {
     };
     fetchData();
   }, [currentPage]);
-function toDate(dateString?: string): string {
-  if (!dateString) return "N/A";
-  try {
-    return new Date(dateString).toLocaleDateString("en-GB", {
-      year: "numeric",
-      month: "short",
-      day: "numeric",
-    });
-  } catch {
-    return "N/A";
+  function toDate(dateString?: string): string {
+    if (!dateString) return "N/A";
+    try {
+      return new Date(dateString).toLocaleDateString("en-GB", {
+        year: "numeric",
+        month: "short",
+        day: "numeric",
+      });
+    } catch {
+      return "N/A";
+    }
   }
-}
   // Filter collections safely
   const filteredCollections = (collections || []).filter((col) => {
     const statusMatch = statusFilter === "All" || col.status === statusFilter;
@@ -55,25 +67,49 @@ function toDate(dateString?: string): string {
     return statusMatch && wasteMatch && searchMatch;
   });
   const navItems = [
-      { icon: MdGridView, label: "Dashboard", href: "/admindashboard" },
-      { icon: MdOutlineAnalytics, label: "Analytics", href: "/adminanalytics" },
-      { icon: MdOutlineAddLocation, label: "City Map", href: "/adminmap"},
-      { icon: FaUsers, label: "User Management", href: "/adminmanagement" },
-      { icon: MdViewAgenda, label: "Collections Management", href: "",  focus: true },
-      { icon: MdOutlineSettings, label: "System Settings", href: "#" },
-    ];
+    { icon: MdGridView, label: "Dashboard", href: "/admindashboard" },
+    { icon: MdOutlineAnalytics, label: "Analytics", href: "/adminanalytics" },
+    { icon: MdOutlineAddLocation, label: "City Map", href: "/adminmap" },
+    { icon: FaUsers, label: "User Management", href: "/adminmanagement" },
+    {
+      icon: MdViewAgenda,
+      label: "Collections Management",
+      href: "",
+      focus: true,
+    },
+    { icon: MdOutlineSettings, label: "System Settings", href: "#" },
+  ];
 
   return (
     <div className="flex min-h-screen bg-gray-100 transition-all duration-200">
-      <Header isMobileMenuOpen={false} navItems={navItems} />
-
-      <main className="flex-1 p-6">
-        <header className="flex items-center justify-between mb-6">
+      {/* Sidebar */}
+      {/* Mobile Menu Overlay */}
+      {isMobileMenuOpen && (
+        <div
+          className="fixed inset-0 bg-black bg-opacity-50 z-40 md:hidden"
+          onClick={() => setIsMobileMenuOpen(false)}
+        />
+      )}
+      <Header isMobileMenuOpen={isMobileMenuOpen} navItems={navItems} />
+      <main className="flex-1 lg:p-6 md:p-6">
+        {/* Mobile Header with Menu Button */}
+        <div className="md:hidden bg-white border-b border-gray-200 p-3 flex items-center justify-between rounded-b-2xl">
+          <button
+            onClick={() => setIsMobileMenuOpen(true)}
+            className="p-2 rounded hover:bg-gray-100"
+          >
+            <MdMenu className="w-6 h-6" />
+          </button>
+          <h1 className="text-lg font-bold">CITYCLEAN A-Dashboard</h1>
+          <div className="w-10"></div>
+        </div>
+        <header className="flex items-center justify-between mb-3 p-3">
           <h1 className="text-xl font-bold">Collections Management</h1>
         </header>
+        <hr className="border-t border-gray-300" />
 
         {/* Filters */}
-        <div className="flex flex-wrap gap-3 mb-6">
+        <div className="flex flex-wrap gap-3 mb-6 mt-1">
           <div className="relative flex-1 max-w-xs">
             <FaSearch className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
             <input
@@ -112,15 +148,28 @@ function toDate(dateString?: string): string {
         <div className="bg-white shadow rounded divide-y" ref={tableRef}>
           {filteredCollections.length > 0 ? (
             filteredCollections.map((col) => (
-              <div key={col.id} className="flex gap-3 items-center justify-between px-4 py-3 hover:bg-gray-50 hover:scale-[1.01] transition-transform">
+              <div
+                key={col.id}
+                className="flex gap-3 items-center justify-between px-4 py-3 hover:bg-gray-50 hover:scale-[1.01] transition-transform"
+              >
                 <div className="flex-1">
-                  <div className="font-semibold">#{col.id} - {col.address || "No address"}</div>
+                  <div className="font-semibold">
+                    #{col.id} - {col.address || "No address"}
+                  </div>
                   <div className="text-xs text-gray-500">
-                    {col.waste_type}   -   {col.quantity_kg}kg   -  XAF {col.amount_due}
+                    {col.waste_type} - {col.quantity_kg}kg - XAF{" "}
+                    {col.amount_due}
                   </div>
                 </div>
-                <div className={`flex items-center gap-2 text-sm font-medium rounded-full p-1 px-3 text-white ${col.status === 'collected' ? 'bg-green-500' : 'bg-yellow-500'}`}>
-                  {col.status === 'collected' ? <MdCheck/> : <MdDoDisturbAlt/>}  {col.status || "Unknown"}
+                <div
+                  className={`flex items-center gap-2 text-sm font-medium rounded-full p-1 px-3 text-white ${col.status === "collected" ? "bg-green-500" : "bg-yellow-500"}`}
+                >
+                  {col.status === "collected" ? (
+                    <MdCheck />
+                  ) : (
+                    <MdDoDisturbAlt />
+                  )}{" "}
+                  {col.status || "Unknown"}
                 </div>
                 <div className="text-xs text-gray-500">
                   Signaled On {toDate(col.updated_at) || "N/A"}
@@ -140,7 +189,7 @@ function toDate(dateString?: string): string {
             variant="outline"
             size="sm"
             disabled={currentPage === 1}
-            onClick={() => setCurrentPage(prev => prev - 1)}
+            onClick={() => setCurrentPage((prev) => prev - 1)}
           >
             Previous
           </Button>
@@ -151,7 +200,7 @@ function toDate(dateString?: string): string {
             variant="outline"
             size="sm"
             disabled={currentPage === totalPages}
-            onClick={() => setCurrentPage(prev => prev + 1)}
+            onClick={() => setCurrentPage((prev) => prev + 1)}
           >
             Next
           </Button>

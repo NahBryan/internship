@@ -112,10 +112,10 @@ export default function AdminCityMap() {
       )}
       <Header isMobileMenuOpen={isMobileMenuOpen} navItems={navItems} />
       {/* Main Content */}
-      <main className="flex-1 p-6 flex flex-col">
+      <main className="flex-1 lg:p-6 md:p-6 flex flex-col">
         {/* Header */}
         {/* Mobile Header with Menu Button */}
-        <div className="md:hidden bg-white border-b border-gray-200 p-3 flex items-center justify-between">
+        <div className="md:hidden bg-white border-b border-gray-200 p-3 flex items-center justify-between rounded-b-2xl">
           <button
             onClick={() => setIsMobileMenuOpen(true)}
             className="p-2 rounded hover:bg-gray-100"
@@ -126,38 +126,23 @@ export default function AdminCityMap() {
           <div className="w-10"></div>
         </div>
         {/* Header */}
-        <header className="mb-5">
+        <header className="p-3">
           <div className="flex items-center justify-between mb-6">
             <div className="flex items-center gap-4">
               <div>
-                <h1 className="text-3xl font-bold bg-gradient-to-r from-gray-800 to-gray-600 bg-clip-text text-transparent">
+                <h1 className="text-xl md:text-2xl lg:text-3xl font-bold bg-gradient-to-r from-gray-800 to-gray-600 bg-clip-text text-transparent">
                   Administrative Dashboard
                 </h1>
                 <p className="text-gray-600 font-medium mt-1">
-                  Monitor city-wide waste management operations and analytics
+                  Monitor city-wide waste Collections through this heat map 
                 </p>
               </div>
-            </div>
-
-            <div className="flex items-center gap-3">
-              <button className="flex items-center gap-2 px-4 py-2 border border-gray-300 rounded-full hover:bg-white transition-colors font-medium text-gray-700">
-                <FaSyncAlt className="text-sm" />
-                <span className="hidden sm:inline">Refresh</span>
-              </button>
-              <button className="flex items-center gap-2 px-4 py-2 border border-gray-300 rounded-full hover:bg-white transition-colors font-medium text-gray-700">
-                <FaDownload className="text-sm" />
-                <span className="hidden sm:inline">Export</span>
-              </button>
-              <button className="flex items-center gap-2 px-6 py-2 bg-gradient-to-r from-green-400 to-green-500 text-white rounded-full hover:from-green-700 hover:to-green-800 transition-all font-medium shadow-lg hover:shadow-xl">
-                <FiFileText className="text-sm" />
-                <span className="hidden sm:inline">Generate Report</span>
-              </button>
             </div>
           </div>
         </header>
         <hr className="border-t border-gray-300" />
 
-        <div style={{ width: "100%", height: "700px" }}>
+        <div style={{ width: "100%", height: "100%", position: "relative", zIndex: 0 }}>
           <MapContainer
             center={[4.0511, 9.7085]}
             zoom={12}

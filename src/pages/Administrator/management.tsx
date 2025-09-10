@@ -41,7 +41,9 @@ export default function AdminManagement() {
     const fetchData = async () => {
       try {
         // Fetch paginated users
-        const response = await apiClient.get(`/admin/users?page=${currentPage}`);
+        const response = await apiClient.get(
+          `/admin/users?page=${currentPage}`
+        );
         const usersData = response?.data?.data || []; // fallback to empty array
         setUsers(usersData);
 
@@ -70,8 +72,7 @@ export default function AdminManagement() {
   const filteredUsers = (users || []).filter((user) => {
     const matchesRole = roleFilter === "All" || user.role === roleFilter;
     const matchesStatus =
-      statusFilter === "All" ||
-      user.status === (statusFilter === "Active");
+      statusFilter === "All" || user.status === (statusFilter === "Active");
 
     const userAddress = (user.address || user.name || "").toLowerCase();
     const userEmail = (user.email || "").toLowerCase();
@@ -98,7 +99,11 @@ export default function AdminManagement() {
     { icon: MdOutlineAnalytics, label: "Analytics", href: "/adminanalytics" },
     { icon: MdOutlineAddLocation, label: "City Map", href: "/adminmap" },
     { icon: FaUsers, label: "User Management", href: "", focus: true },
-    { icon: MdViewAgenda, label: "Collections Management", href: "/admincollections" },
+    {
+      icon: MdViewAgenda,
+      label: "Collections Management",
+      href: "/admincollections",
+    },
     { icon: MdOutlineSettings, label: "System Settings", href: "#" },
   ];
 
@@ -135,46 +140,40 @@ export default function AdminManagement() {
       )}
       <Header isMobileMenuOpen={isMobileMenuOpen} navItems={navItems} />
 
-      <main className="flex-1 p-6">
+      <main className="flex-1 lg:p-6">
         {/* Mobile Header */}
-        <div className="md:hidden bg-white border-b border-gray-200 p-3 flex items-center justify-between">
+        <div className="md:hidden bg-white border-b border-gray-200 p-3 flex items-center justify-between rounded-b-2xl">
           <button
             onClick={() => setIsMobileMenuOpen(true)}
             className="p-2 rounded hover:bg-gray-100"
           >
             <MdMenu className="w-6 h-6" />
           </button>
-          <h1 className="text-lg font-bold">CITYCLEAN Dashboard</h1>
+          <h1 className="text-lg font-bold">CITYCLEAN A-Dashboard</h1>
           <div className="w-10" />
         </div>
 
-        <header className="flex items-center justify-between mb-6">
+        <header className="flex items-center justify-between mb-6 ">
           <div>
-            <h1 className="text-xl font-bold">Administrative Dashboard</h1>
+            <h1 className="md:text-xl lg:text-2xl text-sm font-bold">
+              User Management
+            </h1>
             <p className="text-gray-500 text-sm">
               Monitor city-wide waste management operations and analytics
             </p>
-          </div>
-          <div className="flex items-center gap-2">
-            <button className="flex items-center gap-2 px-3 py-2 border rounded hover:bg-gray-50 text-sm">
-              <FaDownload />
-              <span className="hidden sm:inline">Export</span>
-            </button>
-            <button className="flex items-center gap-2 px-3 py-2 bg-green-600 text-white rounded hover:bg-green-700 text-sm">
-              <FaDownload />
-              <span className="hidden sm:inline">Generate Report</span>
-            </button>
           </div>
         </header>
 
         <hr className="border-t border-gray-300 my-4" />
 
         {/* Stats Grid */}
-        <div className="grid md:grid-cols-4 gap-4 mb-8">
+        <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-3 md:gap-2 mb-8 p-2">
           {stats.map((stat, i) => (
             <div key={i} className="bg-white shadow p-4 rounded text-center">
-              <div className="text-2xl font-bold">{stat.value}</div>
-              <div className="text-gray-600">{stat.title}</div>
+              <div className="text-xl md:text-2xl font-bold">{stat.value}</div>
+              <div className="text-gray-600 text-sm md:text-base">
+                {stat.title}
+              </div>
               <div className="text-xs text-gray-400">{stat.subtitle}</div>
             </div>
           ))}
@@ -182,21 +181,21 @@ export default function AdminManagement() {
 
         {/* Search and Filters */}
         <div className="flex flex-wrap gap-3 mb-6">
-          <div className="relative flex-1 max-w-xs">
+          <div className="relative flex-1 ">
             <FaSearch className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
             <input
               type="text"
               placeholder="Search users..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full pl-10 pr-3 py-2 border rounded-full focus:outline-none focus:ring-2 focus:ring-green-500"
+              className="lg:w-full md:w-full w-13 pl-10 pr-3 py-2 border rounded-full focus:outline-none focus:ring-2 focus:ring-green-500"
             />
           </div>
 
           <select
             value={roleFilter}
             onChange={(e) => setRoleFilter(e.target.value)}
-            className="px-3 py-2 border rounded-full focus:outline-none focus:ring-2 focus:ring-green-500"
+            className="hidden lg:flex md:flex px-3 py-2 border rounded-full focus:outline-none focus:ring-2 focus:ring-green-500"
           >
             <option value="All">All Roles</option>
             <option value="citizen">Citizen</option>
@@ -207,7 +206,7 @@ export default function AdminManagement() {
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
-            className="px-3 py-2 border rounded-full focus:outline-none focus:ring-2 focus:ring-green-500"
+            className="hidden lg:flex md:flex px-3 py-2 border rounded-full focus:outline-none focus:ring-2 focus:ring-green-500"
           >
             <option value="All">All Status</option>
             <option value="Active">Active</option>
@@ -216,65 +215,89 @@ export default function AdminManagement() {
         </div>
 
         {/* Users Table */}
-        <div className="bg-white shadow rounded divide-y" ref={tableRef}>
+        <div
+          className="bg-white shadow rounded divide-y p-2"
+          ref={tableRef}
+        >
           {filteredUsers.length > 0 ? (
             filteredUsers.map((user, i) => (
               <div
                 key={i}
-                className="flex items-center justify-between px-4 py-3 hover:bg-gray-50"
+                className="flex flex-col sm:flex-row sm:items-center sm:justify-around px-4 py-3 gap-2 hover:bg-gray-50"
               >
+                {/* Avatar + Info */}
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-full bg-gray-200 flex items-center justify-center font-bold">
+                  <div className="w-10 h-10 rounded-full bg-gray-200 flex items-center justify-center font-bold text-xs">
                     {initials(user.role)}
                   </div>
                   <div>
-                    <div className="font-semibold">{user.address || user.name}</div>
-                    <div className="text-xs text-gray-500">{user.email || "No email"}</div>
+                    <div className="font-semibold">
+                      {user.address || user.name}
+                    </div>
+                    <div className="text-xs text-gray-500">
+                      {user.email || "No email"}
+                    </div>
                   </div>
                 </div>
+                <div className="flex flex-row gap-2">
+                  {/* Role */}
+                  <div
+                    className={`px-2 py-0.5 rounded-full text-xs font-medium text-center ${
+                      user.role === "admin"
+                        ? "bg-blue-100 text-blue-700"
+                        : user.role === "collector"
+                          ? "bg-green-100 text-green-700"
+                          : "bg-gray-100 text-gray-700"
+                    }`}
+                  >
+                    {user.role}
+                  </div>
 
-                <div
-                  className={`px-2 py-0.5 rounded-full text-xs font-medium ${
-                    user.role === "admin"
-                      ? "bg-blue-100 text-blue-700"
-                      : user.role === "collector"
-                      ? "bg-green-100 text-green-700"
-                      : "bg-gray-100 text-gray-700"
-                  }`}
-                >
-                  {user.role}
+                  {/* Status */}
+                  <div
+                    className={`text-sm font-medium rounded-full px-3 py-1 text-center ${
+                      user.email_verified_at
+                        ? "text-green-600 bg-green-50"
+                        : "text-red-600 bg-red-50"
+                    }`}
+                  >
+                    {user.email_verified_at ? "Active" : "Inactive"}
+                  </div>
+
+                  {/* Account Condition */}
+                  <div
+                    className={`text-sm font-medium rounded-full px-3 py-1 text-center ${
+                      !user.status
+                        ? "text-green-600 bg-green-50"
+                        : "text-red-600 bg-red-50"
+                    }`}
+                  >
+                    {user.status ? "Banned" : "Current"}
+                  </div>
                 </div>
-
-                <div
-                  className={`text-sm font-medium rounded-full p-1 ${
-                    user.is_verified
-                      ? "text-green-600 bg-green-50"
-                      : "text-red-600 bg-red-50"
-                  }`}
-                >
-                  {user.email_verified_at ? "Active" : "Inactive"}
-                </div>
-
-                <div
-                  className={`text-sm font-medium rounded-full p-1 ${
-                    !user.status
-                      ? "text-green-600 bg-green-50"
-                      : "text-red-600 bg-red-50"
-                  }`}
-                >
-                  {user.status ? "Banned" : "Current"}
-                </div>
-
-                <div className="text-xs text-gray-500">{user.phone || "N/A"}</div>
-                <div className="text-xs text-gray-500">{user.city || "N/A"}</div>
-
-                <div className="flex items-center gap-2">
+                <div className="flex flex-row items-center gap-2">
+                  {/* Contact */}
+                  <div className="text-xs text-gray-500">
+                    {user.phone || "N/A"}
+                  </div>
+                  <div className="text-xs text-gray-500">
+                    {user.city || "N/A"}
+                  </div>
                   <Button variant="outline" size="sm">
                     <FaEdit className="h-4 w-4" />
                   </Button>
-                  <Button variant="outline" size="sm" className="text-destructive hover:text-destructive">
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    className="text-destructive hover:text-destructive"
+                  >
                     <FaTrash className="h-4 w-4" />
                   </Button>
+                </div>
+
+                {/* Actions */}
+                <div className="flex items-center gap-2">
+                  
                 </div>
               </div>
             ))
@@ -286,26 +309,28 @@ export default function AdminManagement() {
         </div>
 
         {/* Pagination */}
-        <div className="flex justify-end items-center gap-2 mt-4">
-          <Button
-            variant="outline"
-            size="sm"
-            disabled={currentPage === 1}
-            onClick={() => setCurrentPage((prev) => prev - 1)}
-          >
-            Previous
-          </Button>
-          <span className="text-sm font-medium">
+        <div className="flex flex-col sm:flex-row justify-between items-center gap-3 mt-4">
+          <div className="text-sm font-medium">
             Page {currentPage} of {totalPages}
-          </span>
-          <Button
-            variant="outline"
-            size="sm"
-            disabled={currentPage === totalPages}
-            onClick={() => setCurrentPage((prev) => prev + 1)}
-          >
-            Next
-          </Button>
+          </div>
+          <div className="flex items-center gap-2">
+            <Button
+              variant="outline"
+              size="sm"
+              disabled={currentPage === 1}
+              onClick={() => setCurrentPage((prev) => prev - 1)}
+            >
+              Previous
+            </Button>
+            <Button
+              variant="outline"
+              size="sm"
+              disabled={currentPage === totalPages}
+              onClick={() => setCurrentPage((prev) => prev + 1)}
+            >
+              Next
+            </Button>
+          </div>
         </div>
 
         {/* Export to Excel */}
@@ -314,7 +339,7 @@ export default function AdminManagement() {
           sheet="WasteStats"
           currentTableRef={tableRef.current}
         >
-          <button className="mt-4 px-4 py-2 bg-green-600 text-white rounded hover:bg-green-700">
+          <button className="mt-4 w-full sm:w-auto px-4 py-2 bg-green-600 text-white rounded hover:bg-green-700">
             Export to Excel
           </button>
         </DownloadTableExcel>

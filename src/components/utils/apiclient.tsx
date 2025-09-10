@@ -4,7 +4,7 @@ const getToken = () => localStorage.getItem("cityclean_token");
 
 const apiClient = axios.create({
   baseURL: "https://city-clean-production.up.railway.app/api",
-  // timeout: 8000,
+  timeout: 100000,
 });
 
 // Request interceptor - inject token
