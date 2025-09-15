@@ -24,18 +24,7 @@ interface User {
 const Header = ({ isMobileMenuOpen, navItems }) => {
   const [showNotifications, setShowNotifications] = useState(false);
   const { logout,user } = useAuth();
-  useEffect(()=>{
-    async function fetchData(){
-          await apiClient.get('/notifications')
-          .then((res)=>{
-            // console.log(res.data)
-          })
-          .catch((error)=>{
-            console.error(error?.data)
-          })
-        }
-        fetchData();
-  },[])
+  
   const quickActions = [
     { icon: MdNotifications, label: "Notifications", href: "#", badge: "3" },
     { icon: MdNightlight, label: "Dark Mode", href: "#" },

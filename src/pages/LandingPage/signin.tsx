@@ -12,33 +12,44 @@ export default function SignIn() {
   const { toast } = useToast();
   const navigate = useNavigate();
   const togglePassword = () => setShowPassword(!showPassword);
-  useEffect(()=>{
-    if(localStorage.getItem('cityclean_user')&&localStorage.getItem('cityclean_token')){
-      const storedUser = JSON.parse(localStorage.getItem("cityclean_user"));
-      if (storedUser.role === "admin") {
-        navigate("/admindashboard");   
-      } else if (storedUser.role === "collector") {
-        navigate("/collectordashboard");
-      }else{
-        navigate("/citizenportal");
+  useEffect(() => {
+    const rawUser = localStorage.getItem("cityclean_user");
+    const token = localStorage.getItem("cityclean_token");
+
+    if (rawUser && token) {
+      try {
+        const storedUser = JSON.parse(rawUser);
+
+        if (storedUser.role === "admin") {
+          navigate("/admindashboard");
+        } else if (storedUser.role === "collector") {
+          navigate("/collectordashboard");
+        } else {
+          navigate("/citizenportal");
+        }
+
+        toast({
+          title: "Welcome back!",
+          variant: "success",
+          description: "You have successfully logged in.",
+        });
+      } catch (err) {
+        console.error("Invalid JSON in cityclean_user:", err);
+        localStorage.removeItem("cityclean_user"); // optional cleanup
       }
-      toast({
-        title: "Welcome back!",
-        variant: "success",
-        description: "You have successfully logged in.",
-      });
     }
-  },[])
+  }, []);
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     const success = await login(email, password);
     if (success) {
       const storedUser = JSON.parse(localStorage.getItem("cityclean_user"));
       if (storedUser.role === "admin") {
-        navigate("/admindashboard");   
+        navigate("/admindashboard");
       } else if (storedUser.role === "collector") {
         navigate("/collectordashboard");
-      }else{
+      } else {
         navigate("/citizenportal");
       }
       toast({
@@ -110,7 +121,9 @@ export default function SignIn() {
 
         {/* Role Selector */}
         <div className="flex justify-center items-center gap-2 mb-6">
-          <span className="text-green-600 font-medium">Signing in as : {email} </span>
+          <span className="text-green-600 font-medium">
+            Signing in as : {email}{" "}
+          </span>
         </div>
 
         {/* Login Form */}
@@ -162,7 +175,10 @@ export default function SignIn() {
               <input type="checkbox" className="h-4 w-4 text-green-600" />
               Remember me
             </label>
-            <a href="/forgotpassword" className="text-green-600 hover:underline font-medium">
+            <a
+              href="/forgotpassword"
+              className="text-green-600 hover:underline font-medium"
+            >
               Forgot password?
             </a>
           </div>
@@ -172,9 +188,16 @@ export default function SignIn() {
             disabled={isLoading}
             className="w-full bg-green-600 text-white py-3 rounded-lg font-semibold hover:bg-green-700 transition"
           >
-            {!isLoading ? 'Sign In' : 'Signing in...'}
+            {!isLoading ? "Sign In" : "Signing in..."}
           </button>
-          <div><p>Don't yet have an account ? <a href="/signup" className="text-green-300 hover:text-green-700">Sign Up</a></p></div>
+          <div>
+            <p>
+              Don't yet have an account ?{" "}
+              <a href="/signup" className="text-green-300 hover:text-green-700">
+                Sign Up
+              </a>
+            </p>
+          </div>
         </form>
       </main>
     </div>
