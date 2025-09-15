@@ -8,36 +8,13 @@ export default function SignIn() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
-  const { login, isLoading } = useAuth();
+  const { login, isLoading,user } = useAuth();
   const { toast } = useToast();
   const navigate = useNavigate();
   const togglePassword = () => setShowPassword(!showPassword);
   useEffect(() => {
-    const rawUser = localStorage.getItem("cityclean_user");
-    const token = localStorage.getItem("cityclean_token");
-
-    if (rawUser && token) {
-      try {
-        const storedUser = JSON.parse(rawUser);
-
-        if (storedUser.role === "admin") {
-          navigate("/admindashboard");
-        } else if (storedUser.role === "collector") {
-          navigate("/collectordashboard");
-        } else {
-          navigate("/citizenportal");
-        }
-
-        toast({
-          title: "Welcome back!",
-          variant: "success",
-          description: "You have successfully logged in.",
-        });
-      } catch (err) {
-        console.log("Invalid JSON in cityclean_user:", err);
-        localStorage.removeItem("cityclean_user"); // optional cleanup
-        localStorage.removeItem("cityclean_token"); // optional cleanup
-      }
+    if (user){
+      console.log(user)
     }
   }, []);
 
