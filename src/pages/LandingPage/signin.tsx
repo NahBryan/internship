@@ -36,6 +36,7 @@ export default function SignIn() {
       } catch (err) {
         console.error("Invalid JSON in cityclean_user:", err);
         localStorage.removeItem("cityclean_user"); // optional cleanup
+        localStorage.removeItem("cityclean_token"); // optional cleanup
       }
     }
   }, []);

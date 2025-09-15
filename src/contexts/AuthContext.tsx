@@ -46,11 +46,7 @@ export const useAuth = () => {
   return context;
 };
 export const AuthProvider = ({ children }: { children: ReactNode }) => {
-  const [user, setUser] = useState<User | null>(() => {
-    // Initialize state from localStorage if available
-    const storedUser = localStorage.getItem("cityclean_user");
-    return storedUser ? JSON.parse(storedUser) : null;
-  });
+  const [user, setUser] = useState<User | null>();
   const [isLoading, setIsLoading] = useState(false);
   const navigate = useNavigate();
 
