@@ -8,7 +8,7 @@ import {
 import axios from "axios";
 import apiClient from "@/components/utils/apiclient";
 import {useNavigate } from "react-router-dom";
-import { apiurl } from "@/components/utils/config.tsx";
+import { ENV } from "@/components/utils/config.tsx";
 interface User {
   id: number;
   email: string;
@@ -58,7 +58,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     setIsLoading(true);
     try {
       const response = await axios.post(
-        `${apiurl}/auth/login`,
+        `${ENV.apiUrl}/auth/login`,
         {
           email,
           password,
@@ -102,7 +102,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     setIsLoading(true);
     try {
       const response = await axios.post(
-        `${apiurl}/auth/register`,
+        `${ENV.apiUrl}/auth/register`,
         {
           email,
           password,

@@ -1,9 +1,9 @@
 import axios from "axios";
-import {apiurl} from "./config.tsx";
+import {ENV} from "./config.tsx";
 const getToken = () => localStorage.getItem("cityclean_token");
 
 const apiClient = axios.create({
-  baseURL: apiurl,
+  baseURL: ENV.apiUrl,
   // timeout: 100000,
 });
 

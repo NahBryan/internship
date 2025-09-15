@@ -47,13 +47,12 @@ export default defineConfig(({ mode }) => {
     preview: {
       port: 8080,
       strictPort: true,
-      // 🔥 Middleware for React Router SPA fallback
       proxy: {},
     },
 
-    // Replace process.env.* at build time
     define: {
-      "process.env": env,
-    },
+  __API_URL__: JSON.stringify(env.VITE_API_URL),
+  __FEATURE_FLAG__: JSON.stringify(env.VITE_FEATURE_FLAG),
+}
   };
 });
