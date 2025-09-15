@@ -34,7 +34,7 @@ export default function SignIn() {
           description: "You have successfully logged in.",
         });
       } catch (err) {
-        console.error("Invalid JSON in cityclean_user:", err);
+        console.log("Invalid JSON in cityclean_user:", err);
         localStorage.removeItem("cityclean_user"); // optional cleanup
         localStorage.removeItem("cityclean_token"); // optional cleanup
       }
