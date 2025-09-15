@@ -1,16 +1,33 @@
-import { ReactNode } from "react";
+import { ReactNode, useEffect, useState } from "react";
 import { Navigate } from "react-router-dom";
 import { useAuth } from "@/contexts/AuthContext";
+import Cookies from "js-cookie";
 
 interface ProtectedRouteProps {
   children: ReactNode;
   role: string;
 }
 
-export const ProtectedRoute =({ children, role }: ProtectedRouteProps) => {
+export const ProtectedRoute = ({ children, role }: ProtectedRouteProps) => {
   const { user, isLoading } = useAuth();
+  const [cookieUser, setCookieUser] = useState<any>(null);
+  const [cookieChecked, setCookieChecked] = useState(false);
 
-  if (isLoading) {
+  useEffect(() => {
+    const raw = Cookies.get("cityclean_user");
+    if (raw) {
+      try {
+        const parsed = JSON.parse(raw);
+        setCookieUser(parsed);
+      } catch (err) {
+        console.error("Invalid cookie format:", err);
+        Cookies.remove("cityclean_user");
+      }
+    }
+    setCookieChecked(true);
+  }, []);
+
+  if (isLoading || !cookieChecked) {
     return (
       <div className="min-h-screen flex items-center justify-center">
         <div className="text-center">
@@ -20,11 +37,15 @@ export const ProtectedRoute =({ children, role }: ProtectedRouteProps) => {
       </div>
     );
   }
-  if (user?.role !== role) return <Navigate to="/" replace />;
 
-  if (!localStorage.getItem('cityclean_user') && !localStorage.getItem('cityclean_token')) {
+  if (!cookieUser || !Cookies.get("cityclean_token")) {
     console.log("No user found, redirecting to signin");
     return <Navigate to="/signin" replace />;
+  }
+
+  if (cookieUser.role !== role) {
+    console.log("Role mismatch, redirecting to role-specific page");
+    return <Navigate to='/' replace />;
   }
 
   return <>{children}</>;

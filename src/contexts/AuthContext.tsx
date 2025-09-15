@@ -124,11 +124,13 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const logout = async () => {
     setIsLoading(true);
     try {
-      await apiClient.post("/logout");
-      Cookies.remove("cityclean_token");
+      await apiClient.post("/logout")
+      .then((response)=>{
+        Cookies.remove("cityclean_token");
       Cookies.remove("cityclean_user");
       setUser(null)
-      navigate("/signin");   
+      navigate("/signin");
+      });
       setIsLoading(false);
       return true;
     } catch (error) {

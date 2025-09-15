@@ -1,6 +1,8 @@
 import axios from "axios";
 import {ENV} from "./config.tsx";
-const getToken = () => localStorage.getItem("cityclean_token");
+import Cookies from "js-cookie";
+
+const getToken = () => Cookies.get('cityclean_token');
 
 const apiClient = axios.create({
   baseURL: ENV.apiUrl,

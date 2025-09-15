@@ -41,7 +41,7 @@ export default function SignIn() {
       if (rawUser) {
         try {
           const storedUser = JSON.parse(rawUser);
-
+          console.log(storedUser)
           if (storedUser.role === "admin") {
             navigate("/admindashboard");
           } else if (storedUser.role === "collector") {
