@@ -7,7 +7,8 @@ import {
 } from "react";
 import axios from "axios";
 import apiClient from "@/components/utils/apiclient";
-import { json } from "body-parser";
+import {useNavigate } from "react-router-dom";
+import { apiurl } from "@/components/utils/config.tsx";
 interface User {
   id: number;
   email: string;
@@ -30,7 +31,6 @@ interface AuthContextType {
     password: string,
     address: string,
     city: string,
-    role: string,
     phone: number
   ) => Promise<boolean>;
   logout: () => void;
@@ -52,12 +52,13 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     return storedUser ? JSON.parse(storedUser) : null;
   });
   const [isLoading, setIsLoading] = useState(false);
+  const navigate = useNavigate();
 
   const login = async (email: string, password: string): Promise<boolean> => {
     setIsLoading(true);
     try {
       const response = await axios.post(
-        "https://city-clean-production.up.railway.app/api/auth/login",
+        `${apiurl}/auth/login`,
         {
           email,
           password,
@@ -96,13 +97,12 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     password: string,
     address: string,
     city: string,
-    role: string,
     phone: number
   ): Promise<boolean> => {
     setIsLoading(true);
     try {
       const response = await axios.post(
-        "https://city-clean-production.up.railway.app/api/auth/register",
+        `${apiurl}/auth/register`,
         {
           email,
           password,
@@ -110,7 +110,6 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
           phone,
           address,
           city,
-          role,
         }
       );
       setIsLoading(false);
@@ -121,13 +120,19 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     }
   };
 
-  const logout = () => {
+  const logout = async () => {
     setIsLoading(true);
-    try {
-      axios.post("https://city-clean-production.up.railway.app/api/logout");
-      setUser(null);
-      localStorage.removeItem("cityclean_token");
-      localStorage.removeItem("cityclean_user");
+     try {
+      await apiClient.post("/logout")
+      .then((response)=>{
+        setUser(null);
+        localStorage.removeItem("cityclean_token");
+        localStorage.removeItem("cityclean_user");
+        navigate("/signin");   
+      })
+      .catch((error)=>{
+        console.error(error)
+      });
       setIsLoading(false);
       return true;
     } catch (error) {

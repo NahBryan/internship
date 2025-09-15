@@ -155,7 +155,7 @@ export default function CitizenPortal() {
 
       <Header isMobileMenuOpen={isMobileMenuOpen} navItems={navItems} />
 
-      <main className="flex-1 p-6 flex flex-col">
+      <main className="flex-1 lg:p-6 md:p-6 flex flex-col">
         {/* Loader */}
         {loading ? (
           <div className="min-h-screen flex items-center justify-center w-full">
@@ -167,7 +167,7 @@ export default function CitizenPortal() {
         ) : (
           <>
             {/* Mobile Header with Menu Button */}
-            <div className="md:hidden bg-white border-b border-gray-200 p-3 flex items-center justify-between">
+            <div className="md:hidden bg-white border-b border-gray-200 p-3 flex items-center justify-between rounded-b-2xl">
               <button
                 onClick={() => setIsMobileMenuOpen(true)}
                 className="p-2 rounded hover:bg-gray-100"

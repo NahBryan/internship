@@ -9,7 +9,6 @@ import {
   MdMenu,
   MdCheck,
   MdDoDisturbAlt,
-  MdAnalytics,
   MdViewAgenda,
   MdOutlineAddLocation,
 } from "react-icons/md";
@@ -25,7 +24,12 @@ export default function AdminCollectionsManagement() {
   const [totalPages, setTotalPages] = useState(1);
   const tableRef = useRef(null);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-
+  const [statsData, setStatsData] = useState({
+      total_waste: 0,
+      collected_waste: 0,
+      pending_collections: 0,
+      avg_collection_time: 0,
+    });
   // Fetch collections
   useEffect(() => {
     const fetchData = async () => {
@@ -34,7 +38,6 @@ export default function AdminCollectionsManagement() {
           `/admin/reports?page=${currentPage}`
         );
         const data = response?.data?.data || [];
-        // console.log(data[0])
         setCollections(data);
         setTotalPages(response?.data?.last_page || 1);
       } catch (err) {
@@ -42,6 +45,16 @@ export default function AdminCollectionsManagement() {
         setCollections([]);
         setTotalPages(1);
       }
+      try {
+        await apiClient
+          .get("/analytics/kpis")
+          .then((response) => {
+            setStatsData(response.data);
+          })
+          .catch((error) => {
+            console.error(error?.message);
+          });
+      } catch (error) {}
     };
     fetchData();
   }, [currentPage]);
@@ -79,7 +92,28 @@ export default function AdminCollectionsManagement() {
     },
     { icon: MdOutlineSettings, label: "System Settings", href: "#" },
   ];
-
+  const stats = [
+    {
+      value: statsData.total_waste,
+      title: "Waste Statistics",
+      subtitle: "Total waste",
+    },
+    {
+      value: statsData.collected_waste,
+      title: "All Collected Waste",
+      subtitle: "Total Colleceted waste",
+    },
+    {
+      value: statsData.pending_collections,
+      title: "All Pending Waste",
+      subtitle: "Total Pending Collections",
+    },
+    {
+      value: statsData.avg_collection_time,
+      title: "Average Collection Time",
+      subtitle: "ACT",
+    },
+  ];
   return (
     <div className="flex min-h-screen bg-gray-100 transition-all duration-200">
       {/* Sidebar */}
@@ -107,7 +141,18 @@ export default function AdminCollectionsManagement() {
           <h1 className="text-xl font-bold">Collections Management</h1>
         </header>
         <hr className="border-t border-gray-300" />
-
+        {/* Stats Grid */}
+        <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-3 md:gap-2 mb-8 p-2">
+          {stats.map((stat, i) => (
+            <div key={i} className="bg-white shadow p-4 rounded text-center">
+              <div className="text-xl md:text-2xl font-bold">{stat.value}</div>
+              <div className="text-gray-600 text-sm md:text-base">
+                {stat.title}
+              </div>
+              <div className="text-xs text-gray-400">{stat.subtitle}</div>
+            </div>
+          ))}
+        </div>
         {/* Filters */}
         <div className="flex flex-wrap gap-3 mb-6 mt-1">
           <div className="relative flex-1 max-w-xs">

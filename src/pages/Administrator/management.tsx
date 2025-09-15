@@ -1,13 +1,7 @@
 import { useEffect, useState, useRef } from "react";
-import {
-  FaUsers,
-  FaDownload,
-  FaPlus,
-  FaSearch,
-  FaTrash,
-  FaEdit,
-} from "react-icons/fa";
+import { FaUsers, FaSearch, FaTrash, FaEdit } from "react-icons/fa";
 import { Button } from "@/components/ui/button";
+import { useToast } from "@/hooks/use-toast";
 import Header from "@/components/header";
 import {
   MdGridView,
@@ -35,6 +29,7 @@ export default function AdminManagement() {
     totalCollected: 0,
   });
   const tableRef = useRef(null);
+  const { toast } = useToast();
 
   // Fetch users and stats
   useEffect(() => {
@@ -46,7 +41,6 @@ export default function AdminManagement() {
         );
         const usersData = response?.data?.data || []; // fallback to empty array
         setUsers(usersData);
-
         const lastPage = response?.data?.last_page || 1;
         setTotalPages(lastPage);
 
@@ -93,6 +87,25 @@ export default function AdminManagement() {
       default:
         return "CC";
     }
+  };
+  const deleteUser = async (id) => {
+    await apiClient
+      .delete(`/delete_user/${id}`)
+      .then((response) => {
+        toast({
+          title: "Success !",
+          variant: "success",
+          description: "Successfully deleted the collection.",
+        });
+      })
+      .catch((error) => {
+        toast({
+          title: "Error",
+          variant: "destructive",
+          description:
+            "Sorry we Encountered an Error trying to delete the collection.",
+        });
+      });
   };
   const navItems = [
     { icon: MdGridView, label: "Dashboard", href: "/admindashboard" },
@@ -215,10 +228,7 @@ export default function AdminManagement() {
         </div>
 
         {/* Users Table */}
-        <div
-          className="bg-white shadow rounded divide-y p-2"
-          ref={tableRef}
-        >
+        <div className="bg-white shadow rounded divide-y p-2" ref={tableRef}>
           {filteredUsers.length > 0 ? (
             filteredUsers.map((user, i) => (
               <div
@@ -290,15 +300,16 @@ export default function AdminManagement() {
                     variant="outline"
                     size="sm"
                     className="text-destructive hover:text-destructive"
+                    onClick={() => {
+                      deleteUser(user.id);
+                    }}
                   >
                     <FaTrash className="h-4 w-4" />
                   </Button>
                 </div>
 
                 {/* Actions */}
-                <div className="flex items-center gap-2">
-                  
-                </div>
+                <div className="flex items-center gap-2"></div>
               </div>
             ))
           ) : (

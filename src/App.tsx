@@ -19,6 +19,10 @@ import AdminCollectionsManagement from "./pages/Administrator/collectionmanageme
 import CitizenCityMap from "./pages/CitizenPortal/citymap";
 import CitizenScheduleMap from "./pages/CitizenPortal/Map";
 import CollectorCityCollections from "./pages/CollectorDashboard/citycollections";
+import ForgotPassword from "./pages/LandingPage/forgotpassword";
+import OtpVerify from "./pages/LandingPage/OTPVerification";
+import Register from "./pages/LandingPage/signup";
+import UpdatePassword from "./pages/LandingPage/UpdatePassword";
 const App = () => (
   <BrowserRouter>
     <SonnerToaster />
@@ -27,6 +31,10 @@ const App = () => (
       <Routes>
         <Route path="/" element={<CityCleanLanding />} />
         <Route path="/signin" element={<SignIn />} />
+        <Route path="/forgotpassword" element={<ForgotPassword />} />
+        <Route path="/otp-verify" element={<OtpVerify />} />
+        <Route path="/signup" element={<Register />} />
+        <Route path="/update-password" element={<UpdatePassword />} />
 
         <Route path="/collectordashboard" element={<ProtectedRoute role="collector"><CollectorDashboard /></ProtectedRoute>} />
         <Route path="/collectorcollections" element={<ProtectedRoute role="collector"><CollectorCollections /></ProtectedRoute>} />

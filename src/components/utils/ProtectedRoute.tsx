@@ -7,7 +7,7 @@ interface ProtectedRouteProps {
   role: string;
 }
 
-export const ProtectedRoute = ({ children, role }: ProtectedRouteProps) => {
+export const ProtectedRoute =({ children, role }: ProtectedRouteProps) => {
   const { user, isLoading } = useAuth();
 
   if (isLoading) {
@@ -20,7 +20,7 @@ export const ProtectedRoute = ({ children, role }: ProtectedRouteProps) => {
       </div>
     );
   }
-  if (user.role !== role) return <Navigate to="/" replace />;
+  if (user?.role !== role) return <Navigate to="/" replace />;
 
   if (!localStorage.getItem('cityclean_user') && !localStorage.getItem('cityclean_token')) {
     console.log("No user found, redirecting to signin");

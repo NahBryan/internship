@@ -1,11 +1,9 @@
 import Header from "@/components/header";
-import React, { useState } from "react";
+import apiClient from "@/components/utils/apiclient";
+import React, { useEffect, useState } from "react";
 import {
   FaUsers,
-  FaSyncAlt,
-  FaDownload,
 } from "react-icons/fa";
-import { FiFileText } from "react-icons/fi";
 import { MdMenu,MdGridView,MdOutlineAddLocation,MdOutlineAnalytics,MdOutlineSettings, MdViewAgenda} from "react-icons/md";
 import {
   PieChart,
@@ -29,19 +27,6 @@ const COLORS = {
   mixed: "#f59e0b",
 };
 
-// Pie chart waste distribution
-const wasteDistribution = [
-  { waste_type: "organic", total_kg: 1772 },
-  { waste_type: "recyclable", total_kg: 1688 },
-  { waste_type: "mixed", total_kg: 1899 },
-];
-
-// Highlight top waste
-const topWaste = {
-  waste_type: "mixed",
-  total: 169,
-};
-
 // Mock monthly breakdown (Jan → Sep)
 const monthlyBreakdown = [
   { month: 1, organic: 420, recyclable: 310, mixed: 500 },
@@ -62,7 +47,41 @@ const monthNames = [
 
 export default function AdminAnalytics() {
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-
+    const [topWaste, settopwaste] = useState({
+      waste_type: 'None',
+      total: 0
+    });
+    const [wasteDistribution, setwasteDistribution] = useState([]);
+useEffect(()=>{
+  const fetchData = async () => {
+    try {
+      await apiClient.get('/analytics/monthyly')
+      .then((response)=>{
+        console.log(response.data)
+      })
+      .catch((error)=>{
+        console.error(error?.message)
+      });
+      await apiClient.get('/analytics/by-type')
+      .then((response)=>{
+        setwasteDistribution(response.data)
+      })
+      .catch((error)=>{
+        console.error(error?.message)
+      });
+      await apiClient.get('/analytics/extra')
+      .then((response)=>{
+        settopwaste(response.data.top_waste)
+      })
+      .catch((error)=>{
+        console.error(error?.message)
+      });
+    } catch (error) {
+      console.error(error)
+    }
+  }
+  fetchData();
+},[])
 const navItems = [
     { icon: MdGridView, label: "Dashboard", href: "/admindashboard" },
     { icon: MdOutlineAnalytics, label: "Analytics", href: "", focus: true  },

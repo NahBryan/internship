@@ -1,10 +1,10 @@
 import axios from "axios";
-
+import {apiurl} from "./config.tsx";
 const getToken = () => localStorage.getItem("cityclean_token");
 
 const apiClient = axios.create({
-  baseURL: "https://city-clean-production.up.railway.app/api",
-  timeout: 100000,
+  baseURL: apiurl,
+  // timeout: 100000,
 });
 
 // Request interceptor - inject token

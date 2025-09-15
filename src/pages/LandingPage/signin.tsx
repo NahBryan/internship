@@ -1,20 +1,34 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { FaEnvelope, FaLock, FaEye, FaEyeSlash } from "react-icons/fa";
 import { MdEco, MdRecycling, MdPublic } from "react-icons/md";
 import { useAuth } from "@/contexts/AuthContext";
 import { useToast } from "@/hooks/use-toast";
 import { useNavigate } from "react-router-dom";
-import apiClient from "@/components/utils/apiclient";
 export default function SignIn() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
-  const { login,user, isLoading } = useAuth();
+  const { login, isLoading } = useAuth();
   const { toast } = useToast();
   const navigate = useNavigate();
   const togglePassword = () => setShowPassword(!showPassword);
-  if (localStorage.getItem('cityclean_token')) {
-  }
+  useEffect(()=>{
+    if(localStorage.getItem('cityclean_user')&&localStorage.getItem('cityclean_token')){
+      const storedUser = JSON.parse(localStorage.getItem("cityclean_user"));
+      if (storedUser.role === "admin") {
+        navigate("/admindashboard");   
+      } else if (storedUser.role === "collector") {
+        navigate("/collectordashboard");
+      }else{
+        navigate("/citizenportal");
+      }
+      toast({
+        title: "Welcome back!",
+        variant: "success",
+        description: "You have successfully logged in.",
+      });
+    }
+  },[])
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     const success = await login(email, password);
@@ -148,7 +162,7 @@ export default function SignIn() {
               <input type="checkbox" className="h-4 w-4 text-green-600" />
               Remember me
             </label>
-            <a href="#" className="text-green-600 hover:underline font-medium">
+            <a href="/forgotpassword" className="text-green-600 hover:underline font-medium">
               Forgot password?
             </a>
           </div>
@@ -158,8 +172,9 @@ export default function SignIn() {
             disabled={isLoading}
             className="w-full bg-green-600 text-white py-3 rounded-lg font-semibold hover:bg-green-700 transition"
           >
-            {!isLoading ? 'Sign In to Dashboard' : 'loading...'}
+            {!isLoading ? 'Sign In' : 'Signing in...'}
           </button>
+          <div><p>Don't yet have an account ? <a href="/signup" className="text-green-300 hover:text-green-700">Sign Up</a></p></div>
         </form>
       </main>
     </div>

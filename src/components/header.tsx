@@ -155,7 +155,7 @@ const Header = ({ isMobileMenuOpen, navItems }) => {
               {user ? user.email : "Loading..."}
             </p>
           </div>
-          <button className="group relative flex items-center gap-3 text-red-600 font-semibold md:justify-center lg:justify-start hover:bg-red-50 p-2 rounded-full" onClick={() => {logout(); window.location.href = '/signin'}}>
+          <button className="group relative flex items-center gap-3 text-red-600 font-semibold md:justify-center lg:justify-start hover:bg-red-50 p-2 rounded-full" onClick={() => {logout();}}>
             <MdOutput className="w-5 h-5 flex-shrink-0" />
             <span className="md:hidden lg:inline">Sign Out</span>
 
