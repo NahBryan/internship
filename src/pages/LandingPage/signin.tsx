@@ -4,37 +4,62 @@ import { MdEco, MdRecycling, MdPublic } from "react-icons/md";
 import { useAuth } from "@/contexts/AuthContext";
 import { useToast } from "@/hooks/use-toast";
 import { useNavigate } from "react-router-dom";
+import Cookies from "js-cookie";
 export default function SignIn() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
-  const { login, isLoading,user } = useAuth();
+  const { login, isLoading, user } = useAuth();
   const { toast } = useToast();
   const navigate = useNavigate();
   const togglePassword = () => setShowPassword(!showPassword);
   useEffect(() => {
-    if (user){
-      console.log(user)
-    }
-  }, []);
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    const success = await login(email, password);
-    if (success) {
-      const storedUser = JSON.parse(localStorage.getItem("cityclean_user"));
-      if (storedUser.role === "admin") {
+    if (user) {
+      if (user.role === "admin") {
         navigate("/admindashboard");
-      } else if (storedUser.role === "collector") {
+      } else if (user.role === "collector") {
         navigate("/collectordashboard");
       } else {
         navigate("/citizenportal");
       }
+
       toast({
         title: "Welcome back!",
         variant: "success",
         description: "You have successfully logged in.",
       });
+    }
+  }, [user, navigate]);
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const success = await login(email, password);
+
+    if (success) {
+      const rawUser = Cookies.get("cityclean_user");
+
+      if (rawUser) {
+        try {
+          const storedUser = JSON.parse(rawUser);
+
+          if (storedUser.role === "admin") {
+            navigate("/admindashboard");
+          } else if (storedUser.role === "collector") {
+            navigate("/collectordashboard");
+          } else {
+            navigate("/citizenportal");
+          }
+
+          toast({
+            title: "Welcome back!",
+            variant: "success",
+            description: "You have successfully logged in.",
+          });
+        } catch (err) {
+          console.error("Invalid cookie format:", err);
+          Cookies.remove("cityclean_user");
+        }
+      }
     } else {
       toast({
         title: "Login failed",
