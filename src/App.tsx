@@ -23,6 +23,7 @@ import ForgotPassword from "./pages/LandingPage/forgotpassword";
 import OtpVerify from "./pages/LandingPage/OTPVerification";
 import Register from "./pages/LandingPage/signup";
 import UpdatePassword from "./pages/LandingPage/UpdatePassword";
+import Settings from "./components/settings";
 const App = () => (
   <BrowserRouter>
     <SonnerToaster />
@@ -35,6 +36,7 @@ const App = () => (
         <Route path="/otp-verify" element={<OtpVerify />} />
         <Route path="/signup" element={<Register />} />
         <Route path="/update-password" element={<UpdatePassword />} />
+        <Route path="/settings" element={<Settings />} />
 
         <Route path="/collectordashboard" element={<ProtectedRoute role="collector"><CollectorDashboard /></ProtectedRoute>} />
         <Route path="/collectorcollections" element={<ProtectedRoute role="collector"><CollectorCollections /></ProtectedRoute>} />

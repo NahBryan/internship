@@ -28,7 +28,7 @@ const Header = ({ isMobileMenuOpen, navItems }) => {
   const quickActions = [
     { icon: MdNotifications, label: "Notifications", href: "#", badge: "3" },
     { icon: MdNightlight, label: "Dark Mode", href: "#" },
-    { icon: MdHelp, label: "Help & Support", href: "#" },
+    { icon: MdHelp, label: "Help & Support", href: "/settings" },
   ];
   return (
     <>

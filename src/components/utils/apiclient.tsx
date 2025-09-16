@@ -6,7 +6,7 @@ const getToken = () => Cookies.get('cityclean_token');
 
 const apiClient = axios.create({
   baseURL: ENV.apiUrl,
-  // timeout: 100000,
+  timeout: 100000,
 });
 
 // Request interceptor - inject token
