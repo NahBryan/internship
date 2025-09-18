@@ -129,7 +129,7 @@ const CollectorCollections: React.FC = () => {
       <Header isMobileMenuOpen={isMobileMenuOpen} navItems={navItems} />
 
       {/* Main */}
-      <main className="flex-1 lg:p-6 md:p-6 flex flex-col">
+      <main className="flex-1 lg:p-6 flex flex-col">
         {/* Mobile Header with Menu Button */}
         <div className="md:hidden bg-white border-b border-gray-200 p-4 flex items-center justify-between rounded-b-2xl">
           <button
@@ -145,17 +145,16 @@ const CollectorCollections: React.FC = () => {
         {/* Header */}
         <header className="flex justify-between items-center gap-2">
           <div>
-            <h2 className="text-2xl font-bold">Collection Dashboard</h2>
+            <h2 className="text-2xl font-bold p-2">Collection Dashboard</h2>
             <p className="text-gray-500 mb-6">
               Manage your daily collection tasks and track performance
             </p>
           </div>
         </header>
 
-        <hr className="border-t border-gray-300 my-4" />
+        <hr className="border-t border-gray-300" />
 
-        <div className="p-6">
-          <h2 className="text-xl font-semibold mb-4">Collector Collections</h2>
+          <h2 className="text-xl font-semibold mb-4 p-2">Collector Collections</h2>
           <div className="overflow-x-auto">
             <table className="min-w-full border border-gray-200 bg-white shadow rounded-lg overflow-hidden">
               <thead className="bg-gray-50">
@@ -186,12 +185,12 @@ const CollectorCollections: React.FC = () => {
               <tbody className="divide-y divide-gray-100">
                 {schedules.map((sch) => (
                   <tr key={sch.id} className="hover:bg-gray-50 transition">
-                    <td className="px-4 py-2">{sch.address}</td>
-                    <td className="px-4 py-2">{sch.quantity_kg} kg</td>
-                    <td className="px-4 py-2 capitalize">{sch.waste_type}</td>
+                    <td className="px-4 py-2 text-sm">{sch.address}</td>
+                    <td className="px-4 py-2 text-sm">{sch.quantity_kg} kg</td>
+                    <td className="px-4 py-2 capitalize text-sm">{sch.waste_type}</td>
                     <td className="px-4 py-2">
                       <span
-                        className={`w-15 flex gap-1 justify-center items-center py-2 rounded-full text-md font-medium ${
+                        className={`w-15 flex gap-1 justify-center items-center p-1 rounded-full text-sm font-medium ${
                           sch.status === "collected"
                             ? "bg-green-100 text-green-700"
                             : sch.status === "unassigned"
@@ -202,8 +201,8 @@ const CollectorCollections: React.FC = () => {
                         {sch.status === "collected" ? <MdCheck/> : <MdSchedule/>}{sch.status}
                       </span>
                     </td>
-                    <td className="px-4 py-2">{sch.amount_due} FCFA</td>
-                    <td className="px-4 py-2">
+                    <td className="p-2 text-sm">{sch.amount_due} <span className="hidden lg:inline">FCFA</span></td>
+                    <td className="p-2 text-sm">
                       <button
                         className="text-blue-600 underline text-sm"
                         onClick={() => setSelectedSchedule(sch)}
@@ -211,14 +210,14 @@ const CollectorCollections: React.FC = () => {
                         Show Map
                       </button>
                     </td>
-                    <td className="px-4 py-3">
+                    <td className="p-3 text-sm">
                       {sch.status !== "collected" ?
                       <Button
-                        className="text-black-50 rounded-full bg-yellow-500 hover:bg-yellow-700"
+                        className="text-black-50 rounded-full bg-yellow-500 hover:bg-yellow-700 text-sm"
                         size="sm"
                         onClick={() => assign(sch.id)}
                       > Mark as collected </Button> :
-                      <span className="flex gap-1 justify-center items-center py-2 rounded-full text-md font-medium bg-green-100 text-green-700">
+                      <span className="flex gap-1 justify-center items-center py-2 rounded-full text-sm font-medium bg-green-100 text-green-700">
                         <MdCheck/> Collected
                       </span>
                       }
@@ -228,7 +227,7 @@ const CollectorCollections: React.FC = () => {
               </tbody>
             </table>
           </div>
-        </div>
+        
 
         {/* Pagination */}
         <div className="flex justify-end items-center gap-2 mt-4">

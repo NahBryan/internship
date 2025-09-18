@@ -31,7 +31,7 @@ export default function Register() {
 
   const validatePhone = (phone: string) => {
     // Cameroon format: +2376XXXXXXXX (9 digits after +2376)
-    const cameroonRegex = /^\+2376[0-9]{8}$/;
+    const cameroonRegex = /^6[0-9]{8}$/;
     return cameroonRegex.test(phone);
   };
 
@@ -40,7 +40,7 @@ export default function Register() {
     if (!validatePhone(form.phone)) {
       toast({
         title: "Invalid Phone Number",
-        description: "Phone number must follow Cameroon format: +2376XXXXXXXX",
+        description: "Phone number must follow Cameroon format: 6XXXXXXXX",
         variant: "destructive",
       });
       return;

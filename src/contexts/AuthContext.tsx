@@ -111,11 +111,10 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
         address,
         city,
       });
-
       setIsLoading(false);
-      return response.data.success ? true : false;
+      return true
     } catch (error) {
-      console.error(error);
+      console.log(error.data);
       setIsLoading(false);
       return false;
     }
